@@ -14,13 +14,14 @@ export default function Breathing({ onFinish }) {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) { clearInterval(id); onFinish(true); return 0 }
-        return r - 1
-      })
+      setRemaining((r) => (r <= 1 ? 0 : r - 1))
     }, 1000)
     return () => clearInterval(id)
-  }, [onFinish])
+  }, [])
+
+  useEffect(() => {
+    if (remaining === 0) onFinish(true)
+  }, [remaining, onFinish])
 
   const elapsed = TOTAL - remaining
   const phase = PHASES[Math.floor(elapsed / 4) % 4]

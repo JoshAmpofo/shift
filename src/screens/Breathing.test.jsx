@@ -17,5 +17,6 @@ describe('Breathing', () => {
     render(<Breathing onFinish={onFinish} />)
     act(() => { vi.advanceTimersByTime(120_000) })
     expect(onFinish).toHaveBeenCalledWith(true)
+    expect(onFinish).toHaveBeenCalledTimes(1)
   })
 })
