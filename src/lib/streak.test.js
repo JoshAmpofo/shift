@@ -36,11 +36,16 @@ describe('applySlip', () => {
     expect(next.current).toBe(0)
     expect(next.longest).toBe(12)
     expect(next.lastResetDate).toBe('2026-07-26')
-    expect(next.lastIncrementDate).toBeNull()
+    expect(next.lastIncrementDate).toBe('2026-07-26')
   })
   it('re-increments to 1 on the next day after a slip', () => {
     const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26')
     const nextDay = applyDailyIncrement(slipped, '2026-07-27')
     expect(nextDay.current).toBe(1)
+  })
+  it('stays at 0 when the app is reopened the SAME day after a slip', () => {
+    const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26')
+    const sameDayReopen = applyDailyIncrement(slipped, '2026-07-26')
+    expect(sameDayReopen.current).toBe(0)
   })
 })

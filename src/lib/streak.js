@@ -14,6 +14,6 @@ export function applySlip(streak, todayKeyStr) {
     current: 0,
     longest: streak.longest,
     lastResetDate: todayKeyStr,
-    lastIncrementDate: null
+    lastIncrementDate: todayKeyStr
   }
 }
