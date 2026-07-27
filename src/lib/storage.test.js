@@ -6,7 +6,7 @@ beforeEach(() => localStorage.clear())
 describe('defaultState', () => {
   it('has zeroed streak and empty logs', () => {
     const s = defaultState()
-    expect(s.streak).toEqual({ current: 0, longest: 0, lastResetDate: null, lastIncrementDate: null })
+    expect(s.streak).toEqual({ current: 0, longest: 0, lastResetDate: null, lastIncrementDate: null, lastSlipAt: null })
     expect(s.checkIns).toEqual([])
     expect(s.urgeEvents).toEqual([])
   })

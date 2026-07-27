@@ -17,12 +17,16 @@ export function addUrgeEvent(state, completed, isoTimestamp) {
 }
 
 export function computeStats(state, now = new Date()) {
+  const slipAt = state.streak.lastSlipAt ? new Date(state.streak.lastSlipAt).getTime() : null
   return {
     current: state.streak.current,
     longest: state.streak.longest,
     totalCheckIns: state.checkIns.length,
     urgesThisWeek: state.urgeEvents.filter(
-      (e) => e.completed === true && withinLastNDays(e.timestamp, 7, now)
+      (e) =>
+        e.completed === true &&
+        withinLastNDays(e.timestamp, 7, now) &&
+        (slipAt === null || new Date(e.timestamp).getTime() > slipAt)
     ).length
   }
 }
@@ -40,7 +44,8 @@ export function useAppState() {
   const checkInToday = (mood) => setState((s) => addCheckIn(s, mood, todayKey()))
   const recordUrge = (completed) =>
     setState((s) => addUrgeEvent(s, completed, new Date().toISOString()))
-  const slip = () => setState((s) => ({ ...s, streak: applySlip(s.streak, todayKey()) }))
+  const slip = () =>
+    setState((s) => ({ ...s, streak: applySlip(s.streak, todayKey(), new Date().toISOString()) }))
 
   return {
     state,

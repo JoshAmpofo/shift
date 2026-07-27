@@ -2,7 +2,7 @@ export const STORAGE_KEY = 'shift.state.v1'
 
 export function defaultState() {
   return {
-    streak: { current: 0, longest: 0, lastResetDate: null, lastIncrementDate: null },
+    streak: { current: 0, longest: 0, lastResetDate: null, lastIncrementDate: null, lastSlipAt: null },
     checkIns: [],
     urgeEvents: []
   }

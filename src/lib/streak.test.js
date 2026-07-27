@@ -30,21 +30,26 @@ describe('applyDailyIncrement', () => {
 })
 
 describe('applySlip', () => {
+  const at = '2026-07-26T14:00:00.000Z'
   it('resets current to 0 and preserves longest', () => {
     const s = { current: 7, longest: 12, lastResetDate: null, lastIncrementDate: '2026-07-26' }
-    const next = applySlip(s, '2026-07-26')
+    const next = applySlip(s, '2026-07-26', at)
     expect(next.current).toBe(0)
     expect(next.longest).toBe(12)
     expect(next.lastResetDate).toBe('2026-07-26')
     expect(next.lastIncrementDate).toBe('2026-07-26')
   })
+  it('records the exact slip moment as lastSlipAt', () => {
+    const s = { current: 7, longest: 12, lastResetDate: null, lastIncrementDate: '2026-07-26' }
+    expect(applySlip(s, '2026-07-26', at).lastSlipAt).toBe(at)
+  })
   it('re-increments to 1 on the next day after a slip', () => {
-    const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26')
+    const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26', at)
     const nextDay = applyDailyIncrement(slipped, '2026-07-27')
     expect(nextDay.current).toBe(1)
   })
   it('stays at 0 when the app is reopened the SAME day after a slip', () => {
-    const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26')
+    const slipped = applySlip({ current: 5, longest: 5, lastResetDate: null, lastIncrementDate: '2026-07-26' }, '2026-07-26', at)
     const sameDayReopen = applyDailyIncrement(slipped, '2026-07-26')
     expect(sameDayReopen.current).toBe(0)
   })

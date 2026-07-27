@@ -9,11 +9,12 @@ export function applyDailyIncrement(streak, todayKeyStr) {
   }
 }
 
-export function applySlip(streak, todayKeyStr) {
+export function applySlip(streak, todayKeyStr, slipAtIso) {
   return {
     current: 0,
     longest: streak.longest,
     lastResetDate: todayKeyStr,
-    lastIncrementDate: todayKeyStr
+    lastIncrementDate: todayKeyStr,
+    lastSlipAt: slipAtIso
   }
 }

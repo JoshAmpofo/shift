@@ -43,4 +43,20 @@ describe('computeStats', () => {
     const stats = computeStats(s, now)
     expect(stats).toEqual({ current: 4, longest: 9, totalCheckIns: 2, urgesThisWeek: 1 })
   })
+  it('excludes urges survived before the most recent slip', () => {
+    const now = new Date(2026, 6, 26, 18, 0)
+    let s = defaultState()
+    s = addUrgeEvent(s, true, new Date(2026, 6, 25, 10, 0).toISOString())  // before slip
+    s = addUrgeEvent(s, true, new Date(2026, 6, 26, 10, 0).toISOString())  // before slip (same day, earlier)
+    s.streak = { ...s.streak, lastSlipAt: new Date(2026, 6, 26, 14, 0).toISOString() }
+    s = addUrgeEvent(s, true, new Date(2026, 6, 26, 16, 0).toISOString())  // after slip
+    expect(computeStats(s, now).urgesThisWeek).toBe(1)
+  })
+  it('counts all in-week urges when there is no slip', () => {
+    const now = new Date(2026, 6, 26, 18, 0)
+    let s = defaultState()
+    s = addUrgeEvent(s, true, new Date(2026, 6, 25, 10, 0).toISOString())
+    s = addUrgeEvent(s, true, new Date(2026, 6, 26, 10, 0).toISOString())
+    expect(computeStats(s, now).urgesThisWeek).toBe(2)
+  })
 })
