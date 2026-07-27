@@ -1,14 +1,16 @@
-// public/icons/generate-icons.mjs
-// Rasterizes the Shift brand mark (calm teal rounded square + white chevron)
-// into the three PWA icon PNGs referenced by the manifest.
+// scripts/generate-icons.mjs
+// One-off tool: rasterizes the Shift brand mark (calm teal rounded square +
+// white chevron) into the three PWA icon PNGs referenced by the manifest.
+// The generated PNGs live in public/icons/ and are committed, so this script
+// is NOT part of the build — run it only when the brand mark changes:
 //
-//   npm install -D sharp && node public/icons/generate-icons.mjs
+//   npm install -D sharp && node scripts/generate-icons.mjs
 //
 import sharp from 'sharp'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-const here = dirname(fileURLToPath(import.meta.url))
+const here = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'icons')
 
 // Standard mark: rounded-square badge with a centered upward chevron.
 const standardSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
