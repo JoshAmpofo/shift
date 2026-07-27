@@ -224,3 +224,9 @@ dev-dist/
 # Local tooling (Claude Code, vibe-learn)
 .claude/
 .vibe-learn/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
