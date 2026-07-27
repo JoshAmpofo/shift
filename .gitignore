@@ -220,3 +220,7 @@ __marimo__/
 node_modules/
 dist/
 dev-dist/
+
+# Local tooling (Claude Code, vibe-learn)
+.claude/
+.vibe-learn/
